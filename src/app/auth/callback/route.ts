@@ -29,6 +29,7 @@ export async function GET(request: NextRequest) {
     );
 
     if (exchangeError) {
+      console.error("Exchange error:", exchangeError);
       return NextResponse.redirect(
         new URL(
           `/login?error=${encodeURIComponent(exchangeError.message)}`,
